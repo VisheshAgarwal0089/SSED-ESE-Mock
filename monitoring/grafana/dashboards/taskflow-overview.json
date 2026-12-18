@@ -66,14 +66,14 @@
     {
       "id": 5,
       "type": "timeseries",
-      "title": "Container Memory Usage (bytes)",
+      "title": "Memory Utilization (%)",
       "gridPos": { "h": 8, "w": 24, "x": 0, "y": 16 },
       "datasource": { "type": "prometheus", "uid": "Prometheus" },
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(container_memory_working_set_bytes{name!=\"\"}) by (name)",
-          "legendFormat": "{{name}}"
+          "expr": "(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100",
+          "legendFormat": "{{instance}}"
         }
       ]
     }
